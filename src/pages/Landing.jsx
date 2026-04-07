@@ -1,12 +1,7 @@
 import { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { motion, useInView } from 'framer-motion';
 import TopNav from '../components/layout/TopNav';
-import HeroScene from '../components/three/HeroScene';
 import FloatingElement from '../components/animations/FloatingElement';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
@@ -41,13 +36,29 @@ function HeroSection() {
 
   return (
     <section ref={ref} id="home" className="relative min-h-screen flex items-center overflow-hidden">
-      {/* 3D Background — responsive to scrolling, boldly covering the screen */}
-      <div className="absolute inset-0 z-0 opacity-100 pointer-events-none">
-        <HeroScene />
+      {/* Static gradient background */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-surface via-surface-container-low to-surface dark:from-dark-surface dark:via-dark-surface-container dark:to-dark-surface" />
+        {/* Decorative radial blobs */}
+        <motion.div
+          className="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full"
+          style={{ background: 'radial-gradient(circle, var(--color-primary) 0%, transparent 70%)', opacity: 0.08 }}
+          animate={{ scale: [1, 1.08, 1], x: [0, 20, 0], y: [0, -10, 0] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.div
+          className="absolute -bottom-20 -right-20 w-[500px] h-[500px] rounded-full"
+          style={{ background: 'radial-gradient(circle, var(--color-secondary) 0%, transparent 70%)', opacity: 0.07 }}
+          animate={{ scale: [1, 1.1, 1], x: [0, -15, 0], y: [0, 15, 0] }}
+          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+        />
+        <motion.div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] rounded-full"
+          style={{ background: 'radial-gradient(ellipse, var(--color-primary) 0%, transparent 70%)', opacity: 0.04 }}
+          animate={{ rotate: [0, 10, 0], scale: [1, 1.05, 1] }}
+          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        />
       </div>
-
-      {/* Gradient overlay — reduced strongly so 3D elements burst through vividly */}
-      <div className="absolute inset-0 bg-gradient-to-br from-surface/60 via-surface/10 to-transparent dark:from-dark-surface/60 dark:via-dark-surface/10 dark:to-transparent z-[1]" />
 
       {/* Content — two column layout */}
       <div
@@ -223,24 +234,7 @@ function HeroSection() {
 function FeaturesSection() {
   const sectionRef = useRef(null);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from('.feature-card', {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 95%',
-          toggleActions: 'play none none none',
-        },
-        y: 40,
-        autoAlpha: 0,
-        stagger: 0.12,
-        duration: 0.7,
-        ease: 'power3.out',
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  // No GSAP animations needed; framer-motion whileInView handles reveal
 
   return (
     <section ref={sectionRef} id="features" className="relative py-28 px-6 surface-base">

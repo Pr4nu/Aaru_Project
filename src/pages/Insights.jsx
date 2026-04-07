@@ -1,8 +1,6 @@
 import { motion } from 'framer-motion';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import Card from '../components/ui/Card';
-import SpendingTrendChart from '../components/charts/SpendingTrendChart';
-import CategoryPieChart from '../components/charts/CategoryPieChart';
 import { insightStats, savingSuggestions } from '../data/mockData';
 
 const containerVariants = {
@@ -148,24 +146,101 @@ export default function Insights() {
           </Card>
         </motion.div>
 
-        {/* Charts */}
+        {/* Spending Comparison & Breakdown */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          {/* Semester Comparison */}
           <motion.div variants={itemVariants}>
             <Card>
               <h3 className="text-headline-sm text-on-surface dark:text-dark-on-surface mb-1">Spending Trends</h3>
-              <p className="text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant mb-4">
+              <p className="text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant mb-5">
                 Current vs previous semester
               </p>
-              <SpendingTrendChart />
+              <div className="space-y-4">
+                {[
+                  { month: 'August', current: 12400, prev: 15200 },
+                  { month: 'September', current: 18900, prev: 21000 },
+                  { month: 'October', current: 9800, prev: 13400 },
+                  { month: 'November', current: 7200, prev: 9800 },
+                ].map((row) => (
+                  <div key={row.month} className="flex items-center gap-4">
+                    <span className="text-label-md text-on-surface-variant dark:text-dark-on-surface-variant w-24 shrink-0">{row.month}</span>
+                    <div className="flex-1 space-y-1">
+                      <div className="flex items-center gap-2">
+                        <div className="flex-1 h-2 rounded-full bg-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                          <motion.div
+                            className="h-full rounded-full bg-primary"
+                            initial={{ width: 0 }}
+                            animate={{ width: `${(row.current / 25000) * 100}%` }}
+                            transition={{ duration: 0.8, ease: 'easeOut' }}
+                          />
+                        </div>
+                        <span className="text-label-sm text-on-surface dark:text-dark-on-surface font-medium w-20 text-right">₹{row.current.toLocaleString('en-IN')}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="flex-1 h-2 rounded-full bg-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                          <motion.div
+                            className="h-full rounded-full"
+                            style={{ backgroundColor: 'var(--color-secondary)', opacity: 0.5 }}
+                            initial={{ width: 0 }}
+                            animate={{ width: `${(row.prev / 25000) * 100}%` }}
+                            transition={{ duration: 0.8, delay: 0.1, ease: 'easeOut' }}
+                          />
+                        </div>
+                        <span className="text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant w-20 text-right">₹{row.prev.toLocaleString('en-IN')}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                <div className="flex items-center gap-4 pt-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded-full bg-primary" />
+                    <span className="text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">This semester</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'var(--color-secondary)', opacity: 0.5 }} />
+                    <span className="text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Last semester</span>
+                  </div>
+                </div>
+              </div>
             </Card>
           </motion.div>
+
+          {/* Category Breakdown */}
           <motion.div variants={itemVariants}>
             <Card>
               <h3 className="text-headline-sm text-on-surface dark:text-dark-on-surface mb-1">Category Breakdown</h3>
-              <p className="text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant mb-4">
+              <p className="text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant mb-5">
                 Distribution this semester
               </p>
-              <CategoryPieChart />
+              <div className="space-y-4">
+                {[
+                  { name: 'Education', pct: 38, color: '#4a40e0', icon: 'school' },
+                  { name: 'Food & Dining', pct: 25, color: '#FF6B6B', icon: 'restaurant' },
+                  { name: 'Transport', pct: 14, color: '#9795ff', icon: 'directions_transit' },
+                  { name: 'Entertainment', pct: 12, color: '#b80438', icon: 'theaters' },
+                  { name: 'Health & Wellness', pct: 7, color: '#00675e', icon: 'medical_services' },
+                  { name: 'Others', pct: 4, color: '#aaaaaa', icon: 'more_horiz' },
+                ].map((cat) => (
+                  <div key={cat.name}>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <div className="flex items-center gap-2">
+                        <span className="material-icons-outlined text-sm" style={{ color: cat.color }}>{cat.icon}</span>
+                        <span className="text-label-md text-on-surface dark:text-dark-on-surface">{cat.name}</span>
+                      </div>
+                      <span className="text-label-sm font-semibold text-on-surface dark:text-dark-on-surface">{cat.pct}%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                      <motion.div
+                        className="h-full rounded-full"
+                        style={{ backgroundColor: cat.color }}
+                        initial={{ width: 0 }}
+                        animate={{ width: `${cat.pct}%` }}
+                        transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </Card>
           </motion.div>
         </div>

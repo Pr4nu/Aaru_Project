@@ -25,10 +25,10 @@ function CategoryCard({ category, onUpdateBudget }) {
   const statusText = isOver
     ? `You've exceeded this budget by ₹${(category.spent - category.budget).toFixed(2)}`
     : percentage >= 90
-    ? 'Approaching limit. Consider slowing down.'
-    : percentage >= 60
-    ? `Safe to spend ₹${(category.budget - category.spent).toFixed(0)} more this month.`
-    : 'Well within limits. Good job, scholar.';
+      ? 'Approaching limit. Consider slowing down.'
+      : percentage >= 60
+        ? `Safe to spend ₹${(category.budget - category.spent).toFixed(0)} more this month.`
+        : 'Well within limits. Good job, scholar.';
 
   const handleSave = () => {
     onUpdateBudget(category.name, parseFloat(newBudget));
@@ -53,9 +53,8 @@ function CategoryCard({ category, onUpdateBudget }) {
         </div>
         <div className="flex items-center gap-2">
           <span
-            className={`text-label-md font-bold ${
-              isOver ? 'text-tertiary' : percentage >= 90 ? 'text-error' : 'text-on-surface dark:text-dark-on-surface'
-            }`}
+            className={`text-label-md font-bold ${isOver ? 'text-tertiary' : percentage >= 90 ? 'text-error' : 'text-on-surface dark:text-dark-on-surface'
+              }`}
           >
             {percentage}%
           </span>
@@ -314,9 +313,8 @@ export default function Budget() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className={`text-body-sm font-bold ${
-                    adj.amount.startsWith('+') ? 'text-secondary' : adj.amount.startsWith('-') ? 'text-tertiary' : 'text-primary'
-                  }`}>
+                  <p className={`text-body-sm font-bold ${adj.amount.startsWith('+') ? 'text-secondary' : adj.amount.startsWith('-') ? 'text-tertiary' : 'text-primary'
+                    }`}>
                     {adj.amount}
                   </p>
                   {adj.detail && (

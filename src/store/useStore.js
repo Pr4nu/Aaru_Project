@@ -42,6 +42,7 @@ export const useExpenseStore = create(
 export const useBudgetStore = create(
   persist(
     (set) => ({
+      totalBalance: 196064.00,
       totalBudget: 2450.00,
       totalSpent: 1668.20,
       remaining: 781.80,
@@ -60,6 +61,7 @@ export const useBudgetStore = create(
         { id: 2, title: 'Balance Transferred', date: 'Oct 05, 2024', type: 'AI Recommendation', amount: 'Optimized', detail: '4 categories updated' },
         { id: 3, title: 'Savings Transfer', date: 'Oct 01, 2024', type: 'Recurring Task', amount: '-₹16,000.00', detail: 'Sent to Goal' },
       ],
+      updateFinancials: (updates) => set((state) => ({ ...state, ...updates })),
     }),
     { name: 'fluid-scholar-budget' }
   )
@@ -72,6 +74,10 @@ export const useSettingsStore = create(
         name: 'Alex Rivera',
         email: 'alex.rivera@scholar.edu',
         role: 'Sophomore Year',
+        university: 'MIT',
+        phone: '+91 98765 43210',
+        major: 'Computer Science',
+        studentId: 'ST-2024-001',
         avatar: null,
       },
       notifications: true,
@@ -79,6 +85,8 @@ export const useSettingsStore = create(
       toggleNotifications: () =>
         set((state) => ({ notifications: !state.notifications })),
       setCurrency: (currency) => set({ currency }),
+      setProfile: (updates) =>
+        set((state) => ({ profile: { ...state.profile, ...updates } })),
     }),
     { name: 'fluid-scholar-settings' }
   )

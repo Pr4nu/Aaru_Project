@@ -1,16 +1,18 @@
 import { NavLink } from 'react-router-dom';
-import { useThemeStore } from '../../store/useStore';
+import { useThemeStore, useSettingsStore } from '../../store/useStore';
 
 const navItems = [
   { path: '/dashboard', icon: 'dashboard', label: 'Dashboard' },
   { path: '/expenses', icon: 'payments', label: 'Expenses' },
   { path: '/budget', icon: 'account_balance_wallet', label: 'Budget' },
   { path: '/insights', icon: 'insights', label: 'Insights' },
+  { path: '/profile', icon: 'manage_accounts', label: 'Profile' },
   { path: '/settings', icon: 'settings', label: 'Settings' },
 ];
 
 export default function Sidebar() {
   const { theme, toggleTheme } = useThemeStore();
+  const { profile } = useSettingsStore();
 
   return (
     <aside className="hidden lg:flex flex-col w-[260px] h-screen sticky top-0 surface-low p-6 justify-between">
@@ -63,19 +65,23 @@ export default function Sidebar() {
           {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
         </button>
 
-        <div className="flex items-center gap-3 px-4 py-3">
-          <div className="w-9 h-9 rounded-full gradient-primary flex items-center justify-center text-white text-sm font-bold">
-            AR
+        <NavLink
+          to="/profile"
+          className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container dark:hover:bg-dark-surface-container-high transition-all press-scale group"
+        >
+          <div className="w-9 h-9 rounded-full gradient-primary flex items-center justify-center text-white text-sm font-bold shrink-0">
+            {profile.name.split(' ').map((n) => n[0]).join('').toUpperCase()}
           </div>
-          <div>
-            <p className="text-body-sm font-semibold text-on-surface dark:text-dark-on-surface">
-              Alex Rivera
+          <div className="flex-1 min-w-0">
+            <p className="text-body-sm font-semibold text-on-surface dark:text-dark-on-surface truncate">
+              {profile.name}
             </p>
-            <p className="text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">
-              Sophomore Year
+            <p className="text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant truncate">
+              {profile.role}
             </p>
           </div>
-        </div>
+          <span className="material-icons-outlined text-on-surface-variant dark:text-dark-on-surface-variant text-lg opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+        </NavLink>
       </div>
     </aside>
   );

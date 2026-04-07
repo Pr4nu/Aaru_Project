@@ -7,6 +7,7 @@ import Expenses from './pages/Expenses';
 import Budget from './pages/Budget';
 import Insights from './pages/Insights';
 import Settings from './pages/Settings';
+import Profile from './pages/Profile';
 
 function App() {
   const theme = useThemeStore((s) => s.theme);
@@ -23,6 +24,7 @@ function App() {
       <Route path="/budget" element={<Budget />} />
       <Route path="/insights" element={<Insights />} />
       <Route path="/settings" element={<Settings />} />
+      <Route path="/profile" element={<Profile />} />
     </Routes>
   );
 }

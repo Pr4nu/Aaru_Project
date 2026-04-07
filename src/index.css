@@ -135,10 +135,27 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Explicit light-mode text anchoring */
+:root body, body {
+  color: #0f172a;
+}
+
+.dark body {
+  color: var(--color-dark-on-surface);
+}
+
 .dark body,
 .dark {
   background-color: var(--color-dark-surface);
   color: var(--color-dark-on-surface);
+}
+
+/* Force text colors to work correctly in light mode for Tailwind classes */
+@layer utilities {
+  .text-on-surface { color: var(--color-on-surface); }
+  .dark .dark\:text-dark-on-surface { color: var(--color-dark-on-surface); }
+  .text-on-surface-variant { color: var(--color-on-surface-variant); }
+  .dark .dark\:text-dark-on-surface-variant { color: var(--color-dark-on-surface-variant); }
 }
 
 /* ========== TYPOGRAPHY CLASSES ========== */
@@ -242,7 +259,7 @@ body {
 
 /* ========== GRADIENT UTILITIES ========== */
 .gradient-primary {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container));
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dim));
 }
 
 .gradient-hero {
@@ -254,7 +271,7 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container));
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dim));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
